@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sand: #F8F5EE;
+  --color-sand-elevated: #FFFDF9;
+  --color-sand-subtle: #EFECE4;
+  --color-deep-blue: #132E47;
+  --color-deep-blue-muted: #465E75;
+  --color-sanctuary-blue: #3B86B8;
+  --color-sanctuary-blue-hover: #2E709C;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+
+:root {
+  --bg-canvas: #F8F5EE;
+  --bg-surface: #FFFDF9;
+  --bg-subtle: #EFECE4;
+  --ink-primary: #132E47;
+  --ink-secondary: #465E75;
+  --accent-sanctuary: #3B86B8;
+  --hairline: rgba(19, 46, 71, 0.08);
+  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(19, 46, 71, 0.2) transparent;
+}
+
+/* Barra de rolagem ultrafina e discreta */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(19, 46, 71, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(19, 46, 71, 0.36);
+}
+
+/* Trilho horizontal deslizável sem barra de rolagem aparente */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Apple Optical Typography (§15) */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+}
+
+.type-display-hero {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.type-display-section {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.018em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.type-meta {
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Immediate pointer-down physical response (§1) */
+.apple-press {
+  transition:
+    transform 100ms ease-out,
+    background-color 180ms var(--ease-apple),
+    border-color 180ms var(--ease-apple),
+    box-shadow 180ms var(--ease-apple),
+    color 180ms var(--ease-apple);
+}
+
+.apple-press:active {
+  transform: scale(0.97);
+}
+
+
+
+/* Apple Translucent Carousel Control Material (§12) */
+.apple-carousel-glass {
+  background: rgba(19, 46, 71, 0.86);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(19, 46, 71, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 24px -14px rgba(19, 46, 71, 0.35);
+}
+
+@media (min-width: 1024px) {
+  .apple-carousel-glass {
+    background: rgba(19, 46, 71, 0.44);
+    border: 1px solid rgba(248, 245, 238, 0.18);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 10px 28px -14px rgba(19, 46, 71, 0.55);
+  }
+}
+
+/* Primary CTA subtle top light catch (Apple Craft) */
+.apple-cta-sanctuary {
+  background-color: #3B86B8;
+  color: #FFFDF9;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 6px 20px -8px rgba(19, 46, 71, 0.32);
+}
+
+.apple-cta-sanctuary:hover {
+  background-color: #2E709C;
+}
+
+/* Soft ambient shadow for isolated photographs */
+.apple-photo-frame {
+  box-shadow:
+    0 20px 44px -26px rgba(19, 46, 71, 0.28),
+    0 2px 8px -2px rgba(19, 46, 71, 0.06);
+}
+
+/* Accessible focus ring calibrated to Azul Santuário */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #3B86B8;
+  outline-offset: 2px;
+}
+
+/* Desktop-only Apple pointer craft — zero effect on mobile touch devices */
+@media (hover: hover) and (pointer: fine) {
+  .apple-desktop-lift {
+    transition:
+      transform 240ms var(--ease-apple),
+      box-shadow 260ms var(--ease-apple),
+      border-color 220ms var(--ease-apple),
+      background-color 220ms var(--ease-apple);
+  }
+
+  .apple-desktop-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 44px -26px rgba(19, 46, 71, 0.28);
+  }
+
+  .apple-desktop-lift:active {
+    transform: scale(0.985);
+  }
+
+  .apple-desktop-photo-zoom img {
+    transition: transform 650ms var(--ease-apple);
+  }
+
+  .apple-desktop-photo-zoom:hover img {
+    transform: scale(1.022);
+  }
+
+  .apple-desktop-glass-btn:hover {
+    background: rgba(19, 46, 71, 0.62);
+    border-color: rgba(248, 245, 238, 0.3);
+  }
+}
+
+/* Accessibility Signals (§14) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .apple-carousel-glass {
+    background: rgba(19, 46, 71, 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apple-carousel-glass {
+    background: #132E47;
+    border-color: rgba(248, 245, 238, 0.45);
+  }
+}
+
+
